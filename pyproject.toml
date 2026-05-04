@@ -1,0 +1,90 @@
+[project]
+name = "vae"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "accelerate>=1.13.0",
+    "datasets>=4.8.4",
+    "pillow>=12.2.0",
+    "python-dotenv>=1.2.2",
+    "transformers>=5.5.4",
+]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.2.0",
+    "ipython>=9.12.0",
+    "ipython-pygments-lexers>=1.1.1",
+    "ipywidgets>=8.1.8",
+    "jupyter>=1.1.1",
+    "jupyter-client>=8.8.0",
+    "jupyter-core>=5.9.1",
+    "matplotlib>=3.10.8",
+    "scipy>=1.17.1",
+    "seaborn>=0.13.2",
+    "torchinfo>=1.8.0",
+]
+
+[project.optional-dependencies]
+cpu = [
+    "torch==2.8.0",
+    "torchvision==0.23.0",
+]
+cu126 = [
+    "torch==2.8.0",
+    "torchvision==0.23.0",
+]
+cu128 = [
+    "torch==2.8.0",
+    "torchvision==0.23.0",
+]
+cu129 = [
+    "torch==2.8.0",
+    "torchvision==0.23.0",
+]
+
+[tool.uv]
+conflicts = [
+  [
+    { extra = "cpu" },
+    { extra = "cu126" },
+    { extra = "cu128" },
+    { extra = "cu129" },
+  ],
+]
+
+[tool.uv.sources]
+torch = [
+  { index = "pytorch-cpu", extra = "cpu" },
+  { index = "pytorch-cu128", extra = "cu126" },
+  { index = "pytorch-cu128", extra = "cu128" },
+  { index = "pytorch-cu129", extra = "cu129" },
+]
+torchvision = [
+  { index = "pytorch-cpu", extra = "cpu" },
+  { index = "pytorch-cu128", extra = "cu126" },
+  { index = "pytorch-cu128", extra = "cu128" },
+  { index = "pytorch-cu129", extra = "cu129" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cu129"
+url = "https://download.pytorch.org/whl/cu129"
+explicit = true
