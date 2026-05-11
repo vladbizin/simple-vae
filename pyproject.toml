@@ -10,6 +10,11 @@ dependencies = [
     "pillow>=12.2.0",
     "python-dotenv>=1.2.2",
     "transformers>=5.5.4",
+    "scipy>=1.17.1",
+    "matplotlib>=3.10.8",
+    "seaborn>=0.13.2",
+    "torchinfo>=1.8.0",
+    "scikit-learn>=1.8.0",
 ]
 
 [dependency-groups]
@@ -21,10 +26,6 @@ dev = [
     "jupyter>=1.1.1",
     "jupyter-client>=8.8.0",
     "jupyter-core>=5.9.1",
-    "matplotlib>=3.10.8",
-    "scipy>=1.17.1",
-    "seaborn>=0.13.2",
-    "torchinfo>=1.8.0",
 ]
 
 [project.optional-dependencies]
